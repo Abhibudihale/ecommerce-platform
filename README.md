@@ -26,6 +26,16 @@ Requires Docker Desktop.
 
 PostgreSQL runs on port 5432 and Redis on port 6379.
 
+## Run the frontend
+
+Requires a recent version of Node.js (built and tested with Node 24).
+
+1. Run `cd frontend`.
+2. Run `npm install`.
+3. Run `npm run dev` and open http://localhost:5173.
+
+It uses sample products from `frontend/public/products.json` until the backend is ready.
+
 ## Git workflow
 
 - `main` always works. Do not commit to it directly after the first commit.

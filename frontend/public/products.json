@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Nova Phone 5G", "description": "6.5 inch display, 128 GB storage and all-day battery.", "price": 14999, "category": "Mobiles", "image": "/images/phone.svg", "stock": 10 },
+  { "id": 2, "name": "Nova Phone Pro", "description": "Bright 6.7 inch display, 256 GB storage and fast charging.", "price": 29999, "category": "Mobiles", "image": "/images/phone-pro.svg", "stock": 3 },
+  { "id": 3, "name": "SlimBook Laptop", "description": "Light 14 inch laptop with 16 GB memory and 512 GB SSD.", "price": 54990, "category": "Electronics", "image": "/images/laptop.svg", "stock": 5 },
+  { "id": 4, "name": "Wireless Headphones", "description": "Over-ear headphones with clear sound and 30 hours of battery.", "price": 1999, "category": "Electronics", "image": "/images/headphones.svg", "stock": 20 },
+  { "id": 5, "name": "Digital Camera", "description": "Compact 24 MP camera, easy to carry when you travel.", "price": 32500, "category": "Electronics", "image": "/images/camera.svg", "stock": 0 },
+  { "id": 6, "name": "Cotton T-Shirt", "description": "Soft cotton t-shirt with a regular fit.", "price": 399, "category": "Fashion", "image": "/images/tshirt.svg", "stock": 50 },
+  { "id": 7, "name": "Blue Jeans", "description": "Slim fit stretch jeans for everyday wear.", "price": 1299, "category": "Fashion", "image": "/images/jeans.svg", "stock": 25 },
+  { "id": 8, "name": "Running Shoes", "description": "Light shoes with a cushioned sole.", "price": 2499, "category": "Fashion", "image": "/images/shoes.svg", "stock": 12 },
+  { "id": 9, "name": "Two Seater Sofa", "description": "Comfortable fabric sofa for small living rooms.", "price": 15999, "category": "Home", "image": "/images/sofa.svg", "stock": 4 },
+  { "id": 10, "name": "Wooden Chair", "description": "Strong wooden chair for dining or study.", "price": 2199, "category": "Home", "image": "/images/chair.svg", "stock": 15 },
+  { "id": 11, "name": "Mystery Novel", "description": "A detective story set in a quiet hill town.", "price": 299, "category": "Books", "image": "/images/novel.svg", "stock": 30 },
+  { "id": 12, "name": "Ruled Notebook", "description": "200 ruled pages with a hard cover.", "price": 149, "category": "Books", "image": "/images/notebook.svg", "stock": 100 }
+]
