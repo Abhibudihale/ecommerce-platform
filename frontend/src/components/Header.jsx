@@ -26,6 +26,7 @@ function Header({ cartCount }) {
         />
         <button type="submit">Search</button>
       </form>
+      <Link to="/orders">Orders</Link>
       <Link to="/cart" className="cart-link">🛒 Cart ({cartCount})</Link>
     </header>
   )

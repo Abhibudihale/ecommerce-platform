@@ -6,6 +6,7 @@
   --muted: #666;
   --yellow: #ff9f00;
   --red: #c62828;
+  --green: #2e7d32;
   --border: #ddd;
 }
 
@@ -78,6 +79,16 @@ main {
   background: var(--yellow);
   border: none;
   border-radius: 4px;
+}
+
+.align-right {
+  text-align: right;
+}
+
+.status,
+.success {
+  color: var(--green);
+  font-weight: bold;
 }
 
 /* ---------- Header ---------- */
@@ -210,6 +221,34 @@ main {
   font-size: 22px;
   font-weight: bold;
   text-align: right;
+}
+
+/* ---------- Checkout page ---------- */
+.checkout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.payment {
+  display: block;
+  margin-bottom: 8px;
 }
 
 /* ---------- Small screens ---------- */
