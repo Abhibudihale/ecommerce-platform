@@ -3,12 +3,15 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { getProducts } from './api.js'
 import { getCartItems } from './cartItems.js'
 import Header from './components/Header.jsx'
+import RequireLogin from './components/RequireLogin.jsx'
 import CartPage from './pages/CartPage.jsx'
 import CheckoutPage from './pages/CheckoutPage.jsx'
 import HomePage from './pages/HomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
 import OrderPage from './pages/OrderPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
 
 // Read a list saved in the browser. If nothing is saved, start with an empty list.
 function loadList(name) {
@@ -25,6 +28,9 @@ function App() {
   // Newest order first. Orders stay in the browser until the backend is ready.
   const [orders, setOrders] = useState(() => loadList('orders'))
 
+  // The logged in user, like { name, email }, or null when logged out
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')))
+
   // Load the products once, when the app starts
   useEffect(() => {
     getProducts().then(
@@ -36,7 +42,7 @@ function App() {
     )
   }, [])
 
-  // Save the cart and orders when they change, so they are still there after a refresh
+  // Save the cart, orders and user when they change, so they are still there after a refresh
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart))
   }, [cart])
@@ -44,6 +50,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem('orders', JSON.stringify(orders))
   }, [orders])
+
+  useEffect(() => {
+    localStorage.setItem('user', JSON.stringify(user))
+  }, [user])
 
   // Used to add, change and remove. A quantity of 0 removes the product.
   function setQuantity(id, quantity) {
@@ -65,6 +75,7 @@ function App() {
       id: now.getTime(), // the time in milliseconds, used as a simple unique number
       date: now.toISOString(),
       status: 'Placed',
+      userEmail: user.email,
       items: cartItems, // a copy, so later price changes do not affect old orders
       address,
       payment,
@@ -75,11 +86,12 @@ function App() {
   }
 
   const cartItems = getCartItems(products, cart)
+  const myOrders = orders.filter((order) => order.userEmail === user?.email)
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
 
   return (
     <BrowserRouter>
-      <Header cartCount={cartCount} />
+      <Header cartCount={cartCount} user={user} logout={() => setUser(null)} />
       <main>
         {status === 'loading' && <p className="message">Loading products...</p>}
         {status === 'error' && (
@@ -98,10 +110,30 @@ function App() {
             />
             <Route
               path="/checkout"
-              element={<CheckoutPage cartItems={cartItems} placeOrder={placeOrder} />}
+              element={
+                <RequireLogin user={user}>
+                  <CheckoutPage cartItems={cartItems} placeOrder={placeOrder} />
+                </RequireLogin>
+              }
             />
-            <Route path="/orders" element={<OrdersPage orders={orders} />} />
-            <Route path="/orders/:id" element={<OrderPage orders={orders} />} />
+            <Route
+              path="/orders"
+              element={
+                <RequireLogin user={user}>
+                  <OrdersPage orders={myOrders} />
+                </RequireLogin>
+              }
+            />
+            <Route
+              path="/orders/:id"
+              element={
+                <RequireLogin user={user}>
+                  <OrderPage orders={myOrders} />
+                </RequireLogin>
+              }
+            />
+            <Route path="/login" element={<LoginPage user={user} setUser={setUser} />} />
+            <Route path="/register" element={<RegisterPage user={user} setUser={setUser} />} />
             <Route path="*" element={<p className="message">Page not found.</p>} />
           </Routes>
         )}
