@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router'
 
-function Header({ cartCount }) {
+function Header({ cartCount, user, logout }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const search = searchParams.get('search') || ''
@@ -28,6 +28,14 @@ function Header({ cartCount }) {
       </form>
       <Link to="/orders">Orders</Link>
       <Link to="/cart" className="cart-link">🛒 Cart ({cartCount})</Link>
+      {user ? (
+        <div className="account">
+          <span className="account-name">{user.name}</span>
+          <button type="button" onClick={logout}>Logout</button>
+        </div>
+      ) : (
+        <Link to="/login">Login</Link>
+      )}
     </header>
   )
 }
